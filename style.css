@@ -4,7 +4,8 @@ body{margin:0;background:#0F1114;color:#EEF0F2;font-family:'IBM Plex Sans','Noto
 main{max-width:420px;min-height:100vh;min-height:100svh;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
 .mark{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;height:200px;height:clamp(200px,34vh,300px);height:clamp(200px,34svh,300px);border-radius:26px;background:#0E1B2C;-webkit-tap-highlight-color:transparent}
 .mark:focus-visible{outline:2px solid #E6B85C;outline-offset:3px}
-.mark svg{width:min(240px,66%);height:auto}
+.stage{position:relative;display:block;width:min(240px,66%);aspect-ratio:64/34;direction:ltr}
+.stage svg{display:block;width:100%;height:100%}
 .who{display:flex;flex-direction:column;gap:18px;padding:0 4px}
 .name{display:flex;align-items:baseline;gap:10px;margin:0;font-weight:inherit}
 .name .l{font-weight:700;font-size:20px;color:#E6B85C}
@@ -19,11 +20,14 @@ main{max-width:420px;min-height:100vh;min-height:100svh;margin:0 auto;padding:ma
 
 /* motion: a request travels the mark and stops at the owner's piece */
 .piece{opacity:.18}
-.dot{opacity:0;fill:#E6B85C}
+.dot{position:absolute;left:-1.875%;top:40.588%;width:10%;aspect-ratio:1;border-radius:50%;background:#E6B85C;opacity:0;will-change:transform,opacity}
+.dot i{position:absolute;inset:0;border-radius:50%;background:#B23A3F;opacity:0}
+.js main:not(.play) .reveal,.js main:not(.play) .reveal-2{opacity:0}
 [data-p="g"] .gred{opacity:0}
-@keyframes dot-a{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{transform:translateX(11px);opacity:1}100%{transform:translateX(11px);opacity:0}}
-@keyframes dot-b{0%{transform:translateX(0);opacity:0}8%{opacity:1}32%{transform:translateX(11px)}42%{transform:translateX(11px)}85%{transform:translateX(30px);opacity:1}100%{transform:translateX(30px);opacity:0}}
-@keyframes dot-g{0%{transform:translateX(0);opacity:0;fill:#E6B85C}6%{opacity:1}22%{transform:translateX(11px)}30%{transform:translateX(11px)}55%{transform:translateX(30px)}63%{transform:translateX(30px)}90%{transform:translateX(49px);fill:#E6B85C}100%{transform:translateX(49px);opacity:1;fill:#B23A3F}}
+@keyframes dot-a{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{transform:translateX(171.875%);opacity:1}100%{transform:translateX(171.875%);opacity:0}}
+@keyframes dot-b{0%{transform:translateX(0);opacity:0}8%{opacity:1}32%{transform:translateX(171.875%)}42%{transform:translateX(171.875%)}85%{transform:translateX(468.75%);opacity:1}100%{transform:translateX(468.75%);opacity:0}}
+@keyframes dot-g{0%{transform:translateX(0);opacity:0}6%{opacity:1}22%{transform:translateX(171.875%)}30%{transform:translateX(171.875%)}55%{transform:translateX(468.75%)}63%{transform:translateX(468.75%)}90%{transform:translateX(765.625%)}100%{transform:translateX(765.625%);opacity:1}}
+@keyframes red-in{from{opacity:0}to{opacity:1}}
 @keyframes lit{from{opacity:.18}to{opacity:1}}
 @keyframes passed{from{opacity:.18}to{opacity:.5}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -37,6 +41,7 @@ main{max-width:420px;min-height:100vh;min-height:100svh;margin:0 auto;padding:ma
 [data-p="g"].play .pa{animation:passed .32s ease-out .7s forwards}
 [data-p="g"].play .pb{animation:passed .32s ease-out 1.29s forwards}
 [data-p="g"].play .pg{animation:lit .32s ease-out 1.86s forwards}
+[data-p="g"].play .dot i{animation:red-in .18s ease-out 1.92s forwards}
 .play .reveal{animation:rise .42s cubic-bezier(.2,.7,.2,1) var(--t) both}
 .play .reveal-2{animation:rise .42s cubic-bezier(.2,.7,.2,1) calc(var(--t) + .12s) both}
 @media (prefers-reduced-motion:reduce){.play *{animation-duration:1ms!important;animation-delay:0s!important}}

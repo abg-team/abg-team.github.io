@@ -16,10 +16,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>.piece{opacity:1}</style></noscript>
 </head>
 <body>
-<main class="play" data-p="g" style="--t:2.0s">
-<button type="button" class="mark" aria-label="أعد حركة الشعار"><svg viewBox="0 0 64 34" aria-hidden="true"><line x1="2" y1="17" x2="61" y2="17" stroke="#2A3E58" stroke-width="0.8" stroke-dasharray="0.8 2"/><g class="piece pa"><circle cx="13" cy="17" r="7.5" fill="#E6B85C"/></g><g class="piece pb"><circle cx="32" cy="17" r="7.5" fill="#E6B85C"/><path d="M20.5 17h4M39.5 17h4" stroke="#E6B85C" stroke-width="3" stroke-linecap="round"/></g><g class="piece pg"><circle cx="51" cy="17" r="8.5" fill="none" stroke="#E6B85C" stroke-width="2.6" stroke-dasharray="3.4 3"/><circle class="gred" cx="51" cy="17" r="3.2" fill="#B23A3F"/></g><circle class="dot" cx="2" cy="17" r="3.2"/></svg></button>
+<main data-p="g" style="--t:2.0s">
+<button type="button" class="mark" aria-label="أعد حركة الشعار"><span class="stage"><svg viewBox="0 0 64 34" aria-hidden="true"><g class="piece pa"><circle cx="13" cy="17" r="7.5" fill="#E6B85C"/></g><g class="piece pb"><circle cx="32" cy="17" r="7.5" fill="#E6B85C"/><path d="M20.5 17h4M39.5 17h4" stroke="#E6B85C" stroke-width="3" stroke-linecap="round"/></g><g class="piece pg"><circle cx="51" cy="17" r="8.5" fill="none" stroke="#E6B85C" stroke-width="2.6" stroke-dasharray="3.4 3"/><circle class="gred" cx="51" cy="17" r="3.2" fill="#B23A3F"/></g></svg><span class="dot"><i></i></span></span></button>
 <div class="who reveal">
 <div>
 <h1 class="name"><span class="l">G</span><span class="ar">غلا أبوطالب</span></h1>
@@ -35,11 +37,20 @@
 (function () {
   var root = document.querySelector('main');
   var btn = document.querySelector('.mark');
-  btn.addEventListener('click', function () {
+  var started = false;
+  function play() {
     root.classList.remove('play');
     void root.offsetWidth;
     root.classList.add('play');
-  });
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    requestAnimationFrame(function () { requestAnimationFrame(play); });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+  setTimeout(start, 1200);
+  btn.addEventListener('click', play);
 })();
 </script>
 </body>
