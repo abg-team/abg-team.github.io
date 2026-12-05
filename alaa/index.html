@@ -17,11 +17,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="../style.css">
 <script>document.documentElement.classList.add('js')</script>
-<noscript><style>.piece{opacity:1}</style></noscript>
+<noscript><style>.pc{fill:#E6B85C}.pr{stroke:#E6B85C}.gred{fill:#B23A3F}</style></noscript>
 </head>
 <body>
-<main data-p="a" style="--t:0.95s">
-<button type="button" class="mark" aria-label="أعد حركة الشعار"><span class="stage"><svg viewBox="0 0 64 34" aria-hidden="true"><g class="piece pa"><circle cx="13" cy="17" r="7.5" fill="#E6B85C"/></g><g class="piece pb"><circle cx="32" cy="17" r="7.5" fill="#E6B85C"/><path d="M20.5 17h4M39.5 17h4" stroke="#E6B85C" stroke-width="3" stroke-linecap="round"/></g><g class="piece pg"><circle cx="51" cy="17" r="8.5" fill="none" stroke="#E6B85C" stroke-width="2.6" stroke-dasharray="3.4 3"/><circle class="gred" cx="51" cy="17" r="3.2" fill="#B23A3F"/></g></svg><span class="dot"><i></i></span></span></button>
+<main data-p="a">
+<button type="button" class="mark" aria-label="أعد حركة الشعار"><span class="stage"><span class="path"></span><span class="trail"></span><svg viewBox="0 0 64 34" aria-hidden="true"><circle class="pc pa" cx="13" cy="17" r="7.5"/><circle class="pc pb" cx="32" cy="17" r="7.5"/><circle class="pr pg" cx="51" cy="17" r="8.5" stroke-width="2.6" stroke-dasharray="3.4 3"/><circle class="gred" cx="51" cy="17" r="3.2"/></svg><span class="dot"><i></i></span></span></button>
 <div class="who reveal">
 <div>
 <h1 class="name"><span class="l">A</span><span class="ar">آلاء باتيس</span></h1>
@@ -37,19 +37,12 @@
 (function () {
   var root = document.querySelector('main');
   var btn = document.querySelector('.mark');
-  var started = false;
   function play() {
     root.classList.remove('play');
     void root.offsetWidth;
     root.classList.add('play');
   }
-  function start() {
-    if (started) return;
-    started = true;
-    requestAnimationFrame(function () { requestAnimationFrame(play); });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-  setTimeout(start, 1200);
+  requestAnimationFrame(function () { requestAnimationFrame(play); });
   btn.addEventListener('click', play);
 })();
 </script>
