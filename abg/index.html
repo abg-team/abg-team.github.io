@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ABG · بوابة أمنية لوكلاء الذكاء الاصطناعي</title>
+<meta name="description" content="ABG بوابة أمنية لوكلاء الذكاء الاصطناعي: تراقب كل طلب، وتكشف الوكيل المخدوع، وتوثّق ما حدث. A security gateway for AI agents.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abg-team.github.io/abg/">
+<meta property="og:title" content="ABG · بوابة أمنية لوكلاء الذكاء الاصطناعي">
+<meta property="og:description" content="تراقب كل طلب من الوكيل، وتكشف الوكيل المخدوع، وتوثّق ما حدث. A security gateway for AI agents.">
+<meta property="og:image" content="https://abg-team.github.io/abg/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار ABG: نقطتان ومسار وفخ أحمر">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="abg.css?v=15">
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('static');
+  // If the 3D scene can't load (no WebGL, blocked CDN), fall back to the plain page.
+  addEventListener('load', () => setTimeout(() => { if (!window.ABG3D) document.documentElement.classList.add('static'); }, 2500));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="flash" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<nav class="topnav" aria-label="الأقسام" data-en-label="Sections">
+  <a class="brand" href="#top" aria-label="ABG، إلى البداية" data-en-label="ABG, back to top">ABG</a>
+  <div class="links">
+    <a href="#team" data-en="Team">الفريق</a>
+    <a href="#contact" data-en="Contact">تواصل معنا</a>
+    <button class="lang" type="button" lang="en">English</button>
+  </div>
+</nav>
+
+<div class="story-track" id="top">
+  <section class="story s-hero" data-from="0" data-to="0.09">
+    <p class="eyebrow">Agent Behavior Guard</p>
+    <h1 data-en="A security gateway for AI agents">بوابة أمنية لوكلاء الذكاء الاصطناعي</h1>
+    <p class="lead" data-en="AI agents now read email, open files and carry out tasks inside organisations. ABG sits between the agent and your systems: it checks every request, and stops the agent if someone has tricked it.">أصبح وكلاء الذكاء الاصطناعي يقرؤون البريد ويفتحون الملفات وينفّذون المهام داخل المؤسسات. يقف ABG بين الوكيل وأنظمتك: يراقب كل طلب، ويوقف الوكيل إذا خدعه أحد.</p>
+    <p class="cue"><span data-en="Scroll">مرّر للأسفل</span> <i aria-hidden="true">↓</i></p>
+  </section>
+
+  <section class="story side-l" data-from="0.12" data-to="0.27">
+    <p class="label" data-en="The problem">المشكلة</p>
+    <p class="big" data-en="One hidden line in a message is enough to trick an agent.">سطر مخفي واحد في رسالة يكفي لخداع الوكيل.</p>
+    <p class="small" data-en="The attacker doesn't need to break into your systems. Tricking the agent that already has access is enough; the agent does the rest.">لا يحتاج المهاجم إلى اختراق نظامك؛ يكفيه أن يخدع الوكيل الذي يملك الصلاحية، فينفّذ الوكيل ما يريد.</p>
+  </section>
+
+  <section class="story side-r" data-from="0.3" data-to="0.44">
+    <p class="label" data-en="The gateway">البوابة</p>
+    <p class="big" data-en="Every request from the agent passes through ABG first.">كل طلب من الوكيل يمرّ عبر ABG أولًا.</p>
+    <p class="small" data-en="It knows who the agent is and who owns it, refuses only the dangerous request, and lets the agent carry on with the rest of its work.">يعرف هوية الوكيل ومالكه، ويرفض الطلب الخطِر وحده، ويُكمل الوكيل بقية عمله.</p>
+  </section>
+
+  <section class="story side-l" data-from="0.47" data-to="0.6">
+    <p class="label red" data-en="The trap">الفخ</p>
+    <p class="big" data-en="Decoy files that only a tricked agent would touch.">ملفات وهمية لا يلمسها إلا وكيل مخدوع.</p>
+    <p class="small" data-en="A healthy agent has no reason to open them, so touching one exposes it before it reaches real data.">الوكيل السليم لا شأن له بها، فإذا لمسها انكشف قبل أن يصل إلى بيانات حقيقية.</p>
+  </section>
+
+  <section class="story s-top" data-from="0.63" data-to="0.79">
+    <p class="label" data-en="The security team">فريق الأمن</p>
+    <p class="big" data-en="Sees the whole story, and ends the session in one click.">يرى القصة كاملة، ويُنهي الجلسة بضغطة واحدة.</p>
+    <p class="small" data-en="What the agent read, what it tried to do, and what was refused.">ماذا قرأ الوكيل، وماذا حاول أن يفعل، وما الذي رُفض.</p>
+    <div class="shot-links">
+      <button type="button" data-shot="0" data-en="Live monitor">المراقبة</button>
+      <button type="button" data-shot="1" data-en="Investigation">التحقيق</button>
+      <button type="button" data-shot="2" data-en="Audit log">سجل التدقيق</button>
+    </div>
+    <p class="shot-hint" data-en="Tap a screen to enlarge it">اضغط على أي لقطة لتكبيرها</p>
+    <div class="static-shots">
+      <img src="img/alert.jpg" alt="لوحة المراقبة لحظة الإنذار" data-en-alt="The monitor at the moment of the alert" data-shot="0" loading="lazy">
+      <img src="img/investigation.jpg" alt="صفحة التحقيق" data-en-alt="The investigation page" data-shot="1" loading="lazy">
+      <img src="img/log.jpg" alt="سجل التدقيق" data-en-alt="The audit log" data-shot="2" loading="lazy">
+    </div>
+  </section>
+
+  <section class="story s-result" data-from="0.83" data-to="1.01">
+    <p class="label" data-en="What your organisation gets">ماذا تستفيد مؤسستك</p>
+    <div class="gains">
+      <div><p class="g" data-en="Protects">يحمي</p><p class="small" data-en="Give your agents access with confidence: dangerous requests are refused, and the work goes on.">تمنح وكلاءك الصلاحيات وأنت مطمئن؛ فالطلب الخطِر يُرفض، والعمل يستمر.</p></div>
+      <div><p class="g" data-en="Detects">يكشف</p><p class="small" data-en="Know an agent was tricked the moment it happens, not after the damage is done.">تعرف أن الوكيل خُدع من اللحظة الأولى، لا بعد وقوع الضرر.</p></div>
+      <div><p class="g" data-en="Records">يوثّق</p><p class="small" data-en="Every request is logged with the agent, its owner and the time, so you can explain what happened to anyone who asks.">يُسجَّل كل طلب مع الوكيل ومالكه ووقته، فتستطيع أن توضّح ما حدث لكل من يسأل.</p></div>
+    </div>
+    <p class="home" data-en="Installed inside your organisation. Your data never leaves your network.">يُثبَّت داخل مؤسستك، ولا تغادر بياناتك شبكتك.</p>
+  </section>
+</div>
+
+<main class="after">
+  <section class="about">
+    <p class="label" data-en="About the project">عن المشروع</p>
+    <p class="about-text" data-en="ABG is a prototype designed and built by a team of three: Alaa, Besan and Ghala. The name comes from our initials.">ABG نموذج أولي صمّمناه وبنيناه نحن الثلاث: آلاء وبيسان وغلا، واسمه من الحروف الأولى لأسمائنا.</p>
+    <p class="about-text" data-en="It reached the final of IS CyberNext 2026 at Black Hat Riyadh, one of 14 projects selected from about 400. We are still developing it, and we welcome organisations that would like to try it with us.">وصل المشروع إلى نهائي IS CyberNext 2026 في بلاك هات الرياض، ضمن ١٤ مشروعًا من بين ٤٠٠ تقريبًا. وما زلنا نطوّره، ونرحّب بالجهات التي تودّ تجربته معنا.</p>
+  </section>
+
+  <section class="team" id="team">
+    <h2 data-en="Each of us is a piece of the logo">كلٌّ منّا قطعة من الشعار</h2>
+    <p class="hint" data-en="Drag a badge, or tap it to flip. When all three settle, the logo is complete.">اسحب البطاقة، أو اضغط عليها لتنقلب. وحين تهدأ البطاقات الثلاث، يكتمل الشعار.</p>
+    <svg class="whole" viewBox="0 0 64 34" aria-hidden="true">
+      <g class="pa"><circle cx="13" cy="17" r="7.5"/><path d="M20.5 17h4"/></g>
+      <g class="pb"><circle cx="32" cy="17" r="7.5"/><path d="M39.5 17h4"/></g>
+      <g class="pg"><circle class="ring" cx="51" cy="17" r="8.5"/><circle class="core" cx="51" cy="17" r="3.2"/></g>
+    </svg>
+    <div class="rig">
+      <div class="badge" data-piece="a">
+        <svg class="cord" aria-hidden="true"><line/></svg>
+        <div class="b-body" tabindex="0" role="button" aria-label="بطاقة آلاء باتيس، اضغط لتنقلب" data-en-label="Alaa Batais's badge, press to flip">
+          <div class="face front">
+            <div class="top"><span class="slot"></span><svg viewBox="0 0 64 34" aria-hidden="true"><g><circle cx="13" cy="17" r="7.5"/></g><g opacity=".18"><circle cx="32" cy="17" r="7.5"/><path d="M20.5 17h4M39.5 17h4"/></g><g opacity=".18"><circle class="ring" cx="51" cy="17" r="8.5"/><circle class="core" cx="51" cy="17" r="3.2"/></g></svg></div>
+            <div class="info"><p class="nm" data-en="&lt;span&gt;A&lt;/span&gt;Alaa"><span>A</span>آلاء</p><p class="en">Alaa Batais</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p></div>
+            <div class="strip"><span>IS CyberNext 2026</span><b>ABG</b></div>
+          </div>
+          <div class="face back"><span class="slot"></span><p class="nm" data-en="Alaa Batais">آلاء باتيس</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p><ul class="skills" aria-label="المهارات" data-en-label="Skills"><li>Secure Full-Stack</li><li>Python &amp; FastAPI</li><li>Penetration Testing</li><li>SOC</li></ul><a href="https://www.linkedin.com/in/alaa-batais" rel="noopener noreferrer" data-en="LinkedIn">لينكدإن</a></div>
+        </div>
+      </div>
+      <div class="badge" data-piece="b">
+        <svg class="cord" aria-hidden="true"><line/></svg>
+        <div class="b-body" tabindex="0" role="button" aria-label="بطاقة بيسان الحبردي، اضغط لتنقلب" data-en-label="Besan Al-Habardi's badge, press to flip">
+          <div class="face front">
+            <div class="top"><span class="slot"></span><svg viewBox="0 0 64 34" aria-hidden="true"><g opacity=".18"><circle cx="13" cy="17" r="7.5"/></g><g><circle cx="32" cy="17" r="7.5"/><path d="M20.5 17h4M39.5 17h4"/></g><g opacity=".18"><circle class="ring" cx="51" cy="17" r="8.5"/><circle class="core" cx="51" cy="17" r="3.2"/></g></svg></div>
+            <div class="info"><p class="nm" data-en="&lt;span&gt;B&lt;/span&gt;Besan"><span>B</span>بيسان</p><p class="en">Besan Al-Habardi</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p></div>
+            <div class="strip"><span>IS CyberNext 2026</span><b>ABG</b></div>
+          </div>
+          <div class="face back"><span class="slot"></span><p class="nm" data-en="Besan Al-Habardi">بيسان الحبردي</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p><ul class="skills" aria-label="المهارات" data-en-label="Skills"><li>Penetration Testing</li><li>Threat Hunting</li><li>SOC Operations</li><li>Prompt Injection</li></ul><a href="https://www.linkedin.com/in/besan-al-habardi-1417172b0" rel="noopener noreferrer" data-en="LinkedIn">لينكدإن</a></div>
+        </div>
+      </div>
+      <div class="badge" data-piece="g">
+        <svg class="cord" aria-hidden="true"><line/></svg>
+        <div class="b-body" tabindex="0" role="button" aria-label="بطاقة غلا أبوطالب، اضغط لتنقلب" data-en-label="Ghala Abutalib's badge, press to flip">
+          <div class="face front">
+            <div class="top"><span class="slot"></span><svg viewBox="0 0 64 34" aria-hidden="true"><g opacity=".18"><circle cx="13" cy="17" r="7.5"/></g><g opacity=".18"><circle cx="32" cy="17" r="7.5"/><path d="M20.5 17h4M39.5 17h4"/></g><g><circle class="ring" cx="51" cy="17" r="8.5"/><circle class="core" cx="51" cy="17" r="3.2"/></g></svg></div>
+            <div class="info"><p class="nm" data-en="&lt;span&gt;G&lt;/span&gt;Ghala"><span>G</span>غلا</p><p class="en">Ghala Abutalib</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p></div>
+            <div class="strip"><span>IS CyberNext 2026</span><b>ABG</b></div>
+          </div>
+          <div class="face back"><span class="slot"></span><p class="nm" data-en="Ghala Abutalib">غلا أبوطالب</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p><ul class="skills" aria-label="المهارات" data-en-label="Skills"><li>Systems Implementation</li><li>Business Analysis</li><li>Digital Transformation</li><li>UX Design</li></ul><a href="https://www.linkedin.com/in/ghala-abutalib-b21101282" rel="noopener noreferrer" data-en="LinkedIn">لينكدإن</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <h2 data-en="Want to try ABG, or build it with us?">هل تودّ تجربة ABG أو تطويره معنا؟</h2>
+    <p data-en="We are looking for organisations that run AI agents and want to try it, and for partners to develop it with us.">نبحث عن جهات تشغّل وكلاء ذكاء اصطناعي وترغب في تجربته، وعن شركاء يطوّرونه معنا.</p>
+    <form class="ask" novalidate>
+      <div class="row">
+        <label><span data-en="Name">الاسم</span><input name="name" autocomplete="name" required></label>
+        <label><span data-en="Organisation">الجهة</span><input name="organisation" autocomplete="organization" required></label>
+      </div>
+      <label><span data-en="Email">البريد الإلكتروني</span><input name="email" type="email" autocomplete="email" dir="ltr" required></label>
+      <label><span data-en="I'm interested in">أنا مهتم بـ</span>
+        <select name="interest" required>
+          <option value="try" data-en="Trying ABG in my organisation">تجربة ABG في جهتي</option>
+          <option value="partner" data-en="Partnering to develop it">الشراكة في تطويره</option>
+          <option value="other" data-en="Something else">أمر آخر</option>
+        </select>
+      </label>
+      <label><span data-en="Message (optional)">رسالة (اختياري)</span><textarea name="message" rows="3"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit" data-en="Send request">أرسل الطلب</button>
+      <p class="note" data-en="We use your details only to reply to your request.">نستخدم بياناتك للرد على طلبك فقط.</p>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <p data-en="© 2026 The ABG team. All rights reserved. Screenshots use fictional data.">© 2026 فريق ABG. جميع الحقوق محفوظة. بيانات اللقطات وهمية.</p>
+  </footer>
+</main>
+
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="لقطة مكبّرة" data-en-label="Enlarged screenshot">
+  <button class="lb-close" type="button" aria-label="إغلاق" data-en-label="Close">×</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+
+<script src="i18n.js?v=15"></script>
+<script type="module" src="scene.js?v=15"></script>
+<script src="badges.js?v=15"></script>
+<script src="shots.js?v=15"></script>
+<script src="contact.js?v=15"></script>
+</body>
+</html>
