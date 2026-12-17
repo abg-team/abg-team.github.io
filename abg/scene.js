@@ -297,7 +297,8 @@ function start() {
     if (fw > 0) {
       const side = portrait ? 0 : -3 + 6 * (ramp(p, 0.27, 0.3) - ramp(p, 0.44, 0.47));
       fLook.copy(runner.position).add(tmp.set(side, portrait ? -2.2 : -2.6, 0));
-      const back = portrait ? 1.6 : 1.45;
+      // A phone screen is narrow, so the camera pulls further back the narrower it gets.
+      const back = portrait ? Math.min(3.4, 1.4 / camera.aspect) : 1.45;
       fPos.copy(runner.position).add(tmp.set(-6 * back, 3.2 * back, 10.5 * back));
       if (caught > 0) { fPos.lerp(tmp.set(T - 4, 2.2, 8 * back), caught * 0.6); }
       camPos.lerp(fPos, fw);

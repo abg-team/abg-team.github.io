@@ -5,6 +5,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabi
 p{margin:0}
 
 /* The 3D scene sits behind everything; the story text floats over it. */
+html,body{overflow-x:clip}
 #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
 .flash{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(60% 60% at 50% 50%,rgba(178,58,63,.0),rgba(178,58,63,.35))}
 .progress{position:fixed;top:0;right:0;left:0;height:2px;z-index:7;background:rgba(255,255,255,.06)}
@@ -125,8 +126,9 @@ html[lang=en] .progress i{transform-origin:left}
   .ask .row{grid-template-columns:1fr}
   .story:not(.s-hero):not(.s-top){padding-top:40px;background:linear-gradient(to top,rgba(15,17,20,.92) 55%,rgba(15,17,20,0))}
   .rig{height:390px;gap:6px}
-  .badge{width:112px}
-  .b-body{width:108px;height:180px;margin-left:-54px}
+  .rig{gap:8px}
+  .badge{width:auto;flex:0 1 112px;min-width:0}
+  .b-body{width:min(108px,28vw);height:180px;margin-left:calc(min(108px,28vw) / -2)}
   .top{height:44%}.top svg{width:84px}
   .info{padding:7px 8px 0}
   .nm{font-size:14px;gap:4px}.nm span{font-size:10px}
