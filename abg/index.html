@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ABG · بوابة أمنية لوكلاء الذكاء الاصطناعي</title>
-<meta name="description" content="ABG بوابة أمنية لوكلاء الذكاء الاصطناعي: تراقب كل طلب، وتكشف الوكيل المخدوع، وتوثّق ما حدث. A security gateway for AI agents.">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="ABG بوابة أمنية لوكلاء الذكاء الاصطناعي: تراقب الطلبات المارة عبرها، وتكشف الوكيل المخدوع، وتوثّق ما حدث. A security gateway for AI agents.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abg-team.github.io/abg/">
 <meta property="og:title" content="ABG · بوابة أمنية لوكلاء الذكاء الاصطناعي">
-<meta property="og:description" content="تراقب كل طلب من الوكيل، وتكشف الوكيل المخدوع، وتوثّق ما حدث. A security gateway for AI agents.">
+<meta property="og:description" content="تراقب طلبات الوكيل المارة عبرها، وتكشف الوكيل المخدوع، وتوثّق ما حدث. A security gateway for AI agents.">
 <meta property="og:image" content="https://abg-team.github.io/abg/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,16 +17,14 @@
 <meta property="og:locale" content="ar_SA">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="abg.css?v=16">
 <script>
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('static');
-  // If the 3D scene can't load (no WebGL, blocked CDN), fall back to the plain page.
+  // If the 3D scene can't load (no WebGL), fall back to the plain page.
   addEventListener('load', () => setTimeout(() => { if (!window.ABG3D) document.documentElement.classList.add('static'); }, 2500));
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/environments/RoomEnvironment.js":"./vendor/three/RoomEnvironment.js"}}</script>
 </head>
 <body>
 
@@ -47,7 +45,7 @@
   <section class="story s-hero" data-from="0" data-to="0.09">
     <p class="eyebrow">Agent Behavior Guard</p>
     <h1 data-en="A security gateway for AI agents">بوابة أمنية لوكلاء الذكاء الاصطناعي</h1>
-    <p class="lead" data-en="AI agents now read email, open files and carry out tasks inside organisations. ABG sits between the agent and your systems: it checks every request, and stops the agent if someone has tricked it.">أصبح وكلاء الذكاء الاصطناعي يقرؤون البريد ويفتحون الملفات وينفّذون المهام داخل المؤسسات. يقف ABG بين الوكيل وأنظمتك: يراقب كل طلب، ويوقف الوكيل إذا خدعه أحد.</p>
+    <p class="lead" data-en="AI agents now read email, open files and carry out tasks inside organisations. ABG sits between the agent and your systems: it checks the requests that pass through the gateway, refuses the risky ones, and lets the security team stop the agent with one click.">أصبح وكلاء الذكاء الاصطناعي يقرؤون البريد ويفتحون الملفات وينفّذون المهام داخل المؤسسات. يقف ABG بين الوكيل وأنظمتك: يراقب الطلبات المارة عبر البوابة، ويرفض الطلب الخطِر، ويتيح لفريق الأمن إيقاف الوكيل بضغطة.</p>
     <p class="cue"><span data-en="Scroll">مرّر للأسفل</span> <i aria-hidden="true">↓</i></p>
   </section>
 
@@ -90,7 +88,7 @@
     <p class="label" data-en="What your organisation gets">ماذا تستفيد مؤسستك</p>
     <div class="gains">
       <div><p class="g" data-en="Protects">يحمي</p><p class="small" data-en="Give your agents access with confidence: dangerous requests are refused, and the work goes on.">تمنح وكلاءك الصلاحيات وأنت مطمئن؛ فالطلب الخطِر يُرفض، والعمل يستمر.</p></div>
-      <div><p class="g" data-en="Detects">يكشف</p><p class="small" data-en="Know an agent was tricked the moment it happens, not after the damage is done.">تعرف أن الوكيل خُدع من اللحظة الأولى، لا بعد وقوع الضرر.</p></div>
+      <div><p class="g" data-en="Detects">يكشف</p><p class="small" data-en="Know the moment an agent reaches for decoy data planted as a trap.">تعرف لحظة محاولة الوكيل الوصول إلى بيانات وهمية زُرعت كفخ.</p></div>
       <div><p class="g" data-en="Records">يوثّق</p><p class="small" data-en="Every request is logged with the agent, its owner and the time, so you can explain what happened to anyone who asks.">يُسجَّل كل طلب مع الوكيل ومالكه ووقته، فتستطيع أن توضّح ما حدث لكل من يسأل.</p></div>
     </div>
     <p class="home" data-en="Installed inside your organisation. Your data never leaves your network.">يُثبَّت داخل مؤسستك، ولا تغادر بياناتك شبكتك.</p>
@@ -101,7 +99,7 @@
   <section class="about">
     <p class="label" data-en="About the project">عن المشروع</p>
     <p class="about-text" data-en="ABG is a prototype designed and built by a team of three: Alaa, Besan and Ghala. The name comes from our initials.">ABG نموذج أولي صمّمناه وبنيناه نحن الثلاث: آلاء وبيسان وغلا، واسمه من الحروف الأولى لأسمائنا.</p>
-    <p class="about-text" data-en="It reached the final of IS CyberNext 2026 at Black Hat Riyadh, one of 14 projects selected from about 400. We are still developing it, and we welcome organisations that would like to try it with us.">وصل المشروع إلى نهائي IS CyberNext 2026 في بلاك هات الرياض، ضمن ١٤ مشروعًا من بين ٤٠٠ تقريبًا. وما زلنا نطوّره، ونرحّب بالجهات التي تودّ تجربته معنا.</p>
+    <p class="about-text" data-en="It reached the final of IS CyberNext 2026 at Black Hat Riyadh, after an evaluation of more than 400 projects from more than 1,200 participants. We are still developing it, and we welcome organisations that would like to try it with us once it is ready.">وصل المشروع إلى نهائي IS CyberNext 2026 في بلاك هات الرياض، بعد تقييم أكثر من ٤٠٠ مشروع شارك فيها أكثر من ١٢٠٠ مشارك. وما زلنا نطوّره، ونرحّب بالجهات التي تودّ تجربته معنا حين تكتمل جاهزيته.</p>
   </section>
 
   <section class="team" id="team">
@@ -121,7 +119,7 @@
             <div class="info"><p class="nm" data-en="&lt;span&gt;A&lt;/span&gt;Alaa"><span>A</span>آلاء</p><p class="en">Alaa Batais</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p></div>
             <div class="strip"><span>IS CyberNext 2026</span><b>ABG</b></div>
           </div>
-          <div class="face back"><span class="slot"></span><p class="nm" data-en="Alaa Batais">آلاء باتيس</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p><ul class="skills" aria-label="المهارات" data-en-label="Skills"><li>Secure Full-Stack</li><li>Python &amp; FastAPI</li><li>Penetration Testing</li><li>SOC</li></ul><a href="https://www.linkedin.com/in/alaa-batais" rel="noopener noreferrer" data-en="LinkedIn">لينكدإن</a></div>
+          <div class="face back"><span class="slot"></span><p class="nm" data-en="Alaa Batais">آلاء باتيس</p><p class="title" data-en="Co-founder">شريكة مؤسِّسة</p><ul class="skills" aria-label="المهارات" data-en-label="Skills"><li>Secure Full-Stack</li><li>Python &amp; FastAPI</li><li>Penetration Testing</li><li>SOC</li><li>Security Architecture</li></ul><a href="https://www.linkedin.com/in/alaa-batais" rel="noopener noreferrer" data-en="LinkedIn">لينكدإن</a></div>
         </div>
       </div>
       <div class="badge" data-piece="b">
